@@ -1,0 +1,12 @@
+name: Test React App
+on: push
+jobs:
+  test_my_app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Repository Code
+        uses: actions/checkout@v7
+      - name: Install Dependencies
+        run: npm ci
+      - name: Run Test
+        run: npm run test
