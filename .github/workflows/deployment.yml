@@ -12,6 +12,7 @@ jobs:
         run: npm run test
   linting:
     runs-on: ubuntu-latest
+    needs: testing
     steps:
       - name: Get Repository Code
         uses: actions/checkout@v7
@@ -21,6 +22,7 @@ jobs:
         run: npm run lint
   deploy:
     runs-on: ubuntu-latest
+    needs: linting
     steps:
       - name: Get Repository Code
         uses: actions/checkout@v7
