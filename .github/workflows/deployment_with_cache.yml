@@ -4,7 +4,7 @@ jobs:
   deploy:
     strategy:
       matrix:
-        node-version: [16, 18]
+        node-version: [22, 124]
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
