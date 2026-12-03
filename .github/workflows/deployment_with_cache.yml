@@ -13,19 +13,19 @@ jobs:
         env:
           cache-name: cache-node-modules
         with:
-          ath: ~/.npm
+          path: ~/.npm
           key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
+
+      - name: Install Dependencies
+        run: npm ci
 
       - if: ${{ steps.cache-npm.outputs.cache-hit != 'true' }}
         name: List the state of node modules
         continue-on-error: true
         run: npm list
 
-      - name: Install Dependencies
-        run: npm ci
-
       - name: Test
-        run: npm run test
+        run: npm run test -- --watchAll=false
 
       - name: ESLint
         run: npm run lint
